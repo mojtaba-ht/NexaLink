@@ -1,0 +1,38 @@
+import express from "express"
+import prisma from "./lib/prisma.js"
+import authRoutes from "./routes/auth.js"
+
+const app = express()
+
+app.use(express.json())
+app.use("/api/auth", authRoutes)
+// app.use(express.static("public"))
+
+app.listen(4000,()=>{
+    console.log("server is runing in port 4000")
+})
+
+//---------------1st API endpoint-----------------
+app.get("/",(req,res)=>{
+    res.send("Welcome to NexLink API")
+})
+
+//------------Test Database Connection------------
+app.get("/",async(req,res)=>{
+    try {
+        const users = await prisma.user.count()
+
+        res.json({
+            message: "Database is connected successfully",
+            totatUsers: users
+        })
+
+    } catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Database connection failed!"
+        })
+    }
+})
+
+
