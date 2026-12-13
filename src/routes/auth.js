@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import prisma from "../lib/prisma.js";
 import jwt from "jsonwebtoken"
 import "dotenv/config"
+import authenticateToken from "../authMiddleware/middleware.js";
 
 const router = express.Router()
 
@@ -131,6 +132,46 @@ router.post("/login", async(req,res)=>{
         })
     }
 
+})
+
+
+
+//-------------------------------------------------
+//------------------Protected endpoint--------------------
+// getting current logged in user
+router.get("/me", authenticateToken, async (req, res)=>{
+    try{
+        const user = await prisma.user.fundUnique({
+            where: {
+                id: req.user.userId
+            },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                title: true,
+                profileImage: true,
+                createdAt: true
+            }
+        })
+
+        if (!user){
+            return res.statusCode(404).json({
+                message: "User not found!"
+            })
+        }
+
+        res.json({
+            message: "Authentication successfull",
+            user: user
+        })
+    } catch (error){
+        console.error(error)
+
+        res.status(500).json({
+            message: "Something went wrong"
+        })
+    }
 })
 
 
