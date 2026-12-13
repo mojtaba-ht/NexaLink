@@ -1,6 +1,8 @@
 import express from "express";
 import bcrypt from "bcryptjs";
 import prisma from "../lib/prisma.js";
+import jwt from "jsonwebtoken"
+import "dotenv/config"
 
 const router = express.Router()
 
@@ -61,5 +63,76 @@ router.post("/register", async (req,res)=>{
         })
     }
 })
+
+
+
+
+//-------------------------------------------------
+//------------------Login route--------------------
+
+router.post("/login", async(req,res)=>{
+    try{
+        const {email, password} = req.body
+    
+    // cheking if email and password were provided
+    if(!email || !password){
+        return res.status(401).json({
+            message: "Please provide both email and password"
+        })
+    }
+
+    // finding the user in the database
+    const user = await prisma.user.findUnique({
+        where: {email: email}
+    })
+
+    //check if the user exists
+    if(!user){
+        return res.status(401).json({
+            message: "User not found"
+        })
+    }
+
+    // compare password with hash
+    const isPassCorrect = await bcrypt.compare(
+        password,
+        user.password
+    )
+
+    if(!isPassCorrect){
+        return res.status(401).json({
+            message: "Invalid password"
+        })
+    }
+
+    // Generate JWT token
+    const token = jwt.sign(
+        { userId: user.id},
+        process.env.JWT_SECRET,
+        { expiresIn: "7d"}
+    )
+
+    // Send successfull response
+    res.status(200).json({
+        message: "Login successfull!",
+        token: token,
+        user: {
+            id: user.id,
+            name: user.name,
+            email: user.email
+        }
+    })
+
+    } catch(error){
+        console.error("Login failed:", error)
+
+        res.status(500).json({
+            message: "Something went wrong"
+        })
+    }
+
+})
+
+
 
 export default router
