@@ -1,6 +1,7 @@
-import express from "express";
+import express, { application } from "express";
 import prisma from "../lib/prisma.js";
 import authenticateToken from "../authMiddleware/middleware.js";
+import { compare } from "bcryptjs";
 
 const router = express.Router()
 
@@ -298,6 +299,108 @@ router.patch("/:id", authenticateToken, async (req,res)=>{
         })
     }
 })
+//------------------------------------------------------
+
+
+//Delete the job offer
+router.delete("/:id", authenticateToken, async (req,res)=>{
+    try{
+        const jobId = Number(req.params.id)
+
+        //Check job id
+        if(!Number.isInteger(jobId) || jobId <= 0){
+            return res.status(400).json({
+                message: "Invalid Job ID"
+            })
+        }
+
+        //Finding the job
+        const existingJob = await prisma.job.findUnique({
+            where: {id: jobId}
+        })
+
+        if(!existingJob){
+            return res.status(404).json({
+                message: "Could not find the job"
+            })
+        }
+
+        //Check the owner ship
+        if (existingJob.userId !== req.user.userId){
+            return res.status(403).json({
+                message: "You are not allowed to delete this job offer"
+            })
+        }
+
+        //Delete the job offer
+        await prisma.job.delete({
+            where: {id: jobId}
+        })
+
+        res.json({
+            message: "Job offer deleted successfully"
+        })
+
+    }catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not delete the job offer"
+        })
+    }
+})
+//------------------------------------------------------
+
+
+//Apply for the job offer
+router.get("/:id/apply", async (req,res)=>{
+    try{
+        const jobId = Number(req.params.id)
+
+        //check job id
+        if (!Number.isInteger(jobId) || jobId <= 0){
+            return res.status(400).json({
+                message: "Invalid job ID"
+            })
+        }
+
+        //Finding the job
+        const job = await prisma.job.findUnique({
+            where: {id: jobId},
+            select: {
+                id: true,
+                title: true,
+                company: true,
+                email: true
+            }
+        })
+
+        if (!job){
+            return res.status(404).json({
+                message: "Could not find the job"
+            })
+        }
+
+        //Return application information
+        res.json({
+            message: "Application retrieved successfully",
+            application: {
+                jobTitle: job.title,
+                company: job.company,
+                employerEmail: job.email,
+                applicationLink: `mailto:${job.email}?subject=${encodeURIComponent(
+                    `Application for ${job.title}`
+                )}`
+            }
+        })
+
+    } catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not retrieve application information"
+        })
+    }
+})
+
 
 
 export default router
