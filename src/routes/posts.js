@@ -50,6 +50,8 @@ router.post("/", authenticateToken, async (req,res)=>{
 })
 //-----------------------------------------------------
 
+
+
 //Outputing all of the posts
 router.get("/", async (req,res)=>{
     try {
@@ -88,6 +90,8 @@ router.get("/", async (req,res)=>{
     }
 })
 //-----------------------------------------------------
+
+
 
 //update my post
 router.patch("/:id", authenticateToken, async (req, res)=>{
@@ -159,4 +163,57 @@ router.patch("/:id", authenticateToken, async (req, res)=>{
         })
     }
 })
+//-----------------------------------------------------
+
+
+//Deleting my posts
+router.delete("/:id", authenticateToken, async (req,res)=>{
+    try{
+        const postId = Number(req.params.id)
+
+        //check post id
+        if(!Number.isInteger(postId) || postId <= 0){
+            return res.status(400).json({
+                message: "Invalid post id"
+            })
+        }
+
+        //Finding the post
+        const post = await prisma.post.findUnique({
+            where: {id: postId}
+        })
+
+        if(!post){
+            return res.status(404).json({
+                message: "Post not found"
+            })
+        }
+
+        //cheking the ownership
+        if(post.userId !== req.user.userId){
+            return res.status(403).json({
+                message: "You are not allowed to delete this post"
+            })
+        }
+
+        //Delete the post
+        await prisma.post.delete({
+            where: {id: postId}
+        })
+
+        res.json({
+            message: "Post deleted successfully",
+            deletedPostId: postId
+        })
+
+
+    } catch(error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not delete the post"
+        })
+    }
+})
+
+
 export default router
