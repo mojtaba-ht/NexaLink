@@ -194,7 +194,110 @@ router.get("/:id", async (req,res)=>{
         })
     }
 })
+//------------------------------------------------------
 
+
+//Edit the job offer
+router.patch("/:id", authenticateToken, async (req,res)=>{
+    try{
+        const jobId = Number(req.params.id)
+
+        //Check job id
+        if (!Number.isInteger(jobId) || jobId <= 0){
+            return res.status(400).json({
+                message: "Invalid job ID"
+            })
+        }
+
+        //getting the required inputs
+        const {
+            title,
+            company,
+            description,
+            requirements,
+            location,
+            jobType,
+            email
+        } = req.body
+
+        //Check to make sure at least one of the fields is provided
+        if (
+            title === undefined &&
+            company === undefined &&
+            description === undefined &&
+            requirements === undefined &&
+            location === undefined &&
+            jobType === undefined &&
+            email === undefined
+        ){
+            return res.status(400).json({
+                message: "At least one update must be provided"
+            })
+        }
+
+        //Find the job
+        const existingJob = await prisma.job.findUnique({
+            where: {id: jobId}
+        })
+
+        if(!existingJob){
+            return res.status(404).json({
+                message: "Job offer not found"
+            })
+        }
+
+        //Checking the ownership
+        if (existingJob.userId !== req.user.userId){
+            return res.status(403).json({
+                message: "You can not edit this job offer"
+            })
+        }
+
+        //validate the input fields
+        if(
+            (title !== undefined && (typeof title !== "string" || !title.trim())) ||
+            (company !== undefined && (typeof company !== "string" || !company.trim())) ||
+            (description !== undefined && (typeof description !== "string" || !description.trim())) ||
+            (location !== undefined && (typeof location !== "string" || !location.trim())) ||
+            (jobType !== undefined && (typeof jobType !== "string" || !jobType.trim())) ||
+            (requirements !== undefined && requirements !== null && typeof requirements !== "string" ) ||
+            (email !== undefined && (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))
+        ){
+            return res.status(400).json({
+                message: "One or more fields contain invalid inputs"
+            })
+        }
+
+        //Update the job
+        const updatedJob = await prisma.job.update({
+            where: { id: jobId},
+            data: {
+                ...(title !== undefined && {title: title.trim()}),
+                ...(company !== undefined && {company: company.trim()}),
+                ...(description !== undefined && {description: description.trim()}),
+                ...(requirements !== undefined && {
+                    requirements: requirements === null? null: requirements.trim()
+                }),
+                ...(location !== undefined && {location: location.trim()}),
+                ...(jobType !== undefined && {jobType: jobType.trim()}),
+                ...(email !== undefined && {email: email.trim()})
+                // ... means you can also update one at a time
+            }
+        })
+
+        res.json({
+            message: "Job updated successfully",
+            job: updatedJob
+        })
+
+
+    } catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not edit the job offer"
+        })
+    }
+})
 
 
 export default router
