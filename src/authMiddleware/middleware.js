@@ -24,6 +24,9 @@ const authenticateToken = (req, res, next) =>{
         // attach user information to the request
         req.user = decoded
 
+        console.log("Decoded token:", decoded);
+        console.log("User attached to request:", req.user);
+
         // Allow the request to continue
         next()
     } catch(error){

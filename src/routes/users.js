@@ -6,9 +6,10 @@ const router = express.Router()
 
 // get my profile
 router.get("/me", authenticateToken, async (req,res)=>{
+    console.log("Profile route user:", req.user)
     try{
         const user = await prisma.user.findUnique({
-            where: { id:req.use.userId},
+            where: { id:req.user.userId},
             select: {
                 id: true,
                 name: true,
@@ -20,7 +21,7 @@ router.get("/me", authenticateToken, async (req,res)=>{
         })
 
         if (!user){
-            return res.statusCode(404).json({
+            return res.status(404).json({
                 message: "User not found"
             })
         }
@@ -75,7 +76,7 @@ router.patch("/me", authenticateToken, async (req,res)=>{
                 try {
                     const imageUrl = new URL(profileImage)
 
-                    if (!["http:","https"].includes(imageUrl.protocol)) {
+                    if (!["http:","https:"].includes(imageUrl.protocol)) {
                         throw new Error("invalid protocol")
                     }
                 } catch {
