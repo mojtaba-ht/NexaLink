@@ -3,6 +3,7 @@ import prisma from "./lib/prisma.js"
 import authRoutes from "./routes/auth.js"
 import userRoutes from "./routes/users.js"
 import postRoutes from "./routes/posts.js"
+import jobRoutes from "./routes/jobs.js"
 
 const app = express()
 
@@ -10,6 +11,7 @@ app.use(express.json())
 app.use("/api/users", userRoutes)
 app.use("/api/auth", authRoutes)
 app.use("/api/posts", postRoutes)
+app.use("/api/jobs", jobRoutes)
 
 
 app.listen(4000,()=>{
