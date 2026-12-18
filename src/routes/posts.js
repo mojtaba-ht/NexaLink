@@ -49,4 +49,43 @@ router.post("/", authenticateToken, async (req,res)=>{
     }
 })
 
+
+//Outputing all of the posts
+router.get("/", async (req,res)=>{
+    try {
+        const posts = await prisma.post.findMany({
+
+            //ordering the posts by the date added
+            orderBy: {
+                createdAt: "desc"
+            },
+
+            //fetching user info
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        title: true,
+                        profileImage: true
+                    }
+                }
+            }
+        })
+
+        //output the posts
+        res.json({
+            message: "News feed retrieved sucessfully",
+            totalPosts: posts.length,
+            posts
+        })
+
+    } catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not retrieve the posts"
+        })
+    }
+})
+
 export default router
