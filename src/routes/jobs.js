@@ -106,5 +106,46 @@ router.post("/", authenticateToken, async (req,res)=>{
     }
 })
 
+//------------------------------------------------------
+
+
+//Getting all of the job offers
+router.get("/", async (req,res)=>{
+    try{
+        const jobs = await prisma.job.findMany({
+
+            //order offers by date
+            orderBy: {
+                createdAt: "desc"
+            },
+
+            //include employer information
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        title: true,
+                        profileImage: true
+                    }
+                }
+            }
+        })
+
+        //outputing jobs and the num of them
+        res.json({
+            message: "Jobs retrieved successfully",
+            totalJobs: jobs.lenght,
+            jobs
+        })
+
+    } catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not retrieve job offers"
+        })
+    }
+})
+
 
 export default router
