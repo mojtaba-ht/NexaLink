@@ -146,6 +146,55 @@ router.get("/", async (req,res)=>{
         })
     }
 })
+//------------------------------------------------------
+
+
+// get a single job offer
+router.get("/:id", async (req,res)=>{
+    try{
+        const jobId = Number(req.params.id)
+
+        //check job id
+        if(!Number.isFinite(jobId) || jobId <= 0){
+            return res.status(400).json({
+                message: "Invalid job ID"
+            })
+        }
+
+        //finding the job
+        const job = await prisma.job.findUnique({
+            where: { id: jobId },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        title: true,
+                        profileImage: true
+                    }
+                }
+            }
+        })
+
+        // checking if the job exists or not
+        if(!job){
+            return res.status(404).json({
+                message: "Job offer not found"
+            })
+        }
+
+        res.json({
+            message: "Job retrieved successfully", job
+        })
+
+    } catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not retrieve the job offer"
+        })
+    }
+})
+
 
 
 export default router
