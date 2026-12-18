@@ -48,7 +48,7 @@ router.post("/", authenticateToken, async (req,res)=>{
         })
     }
 })
-
+//-----------------------------------------------------
 
 //Outputing all of the posts
 router.get("/", async (req,res)=>{
@@ -76,7 +76,7 @@ router.get("/", async (req,res)=>{
         //output the posts
         res.json({
             message: "News feed retrieved sucessfully",
-            totalPosts: posts.length,
+            totalPosts: posts.length, //counts the number of posts
             posts
         })
 
@@ -87,5 +87,76 @@ router.get("/", async (req,res)=>{
         })
     }
 })
+//-----------------------------------------------------
 
+//update my post
+router.patch("/:id", authenticateToken, async (req, res)=>{
+    try{
+        const postId = Number(req.params.id)
+        const {content} = req.body
+
+        //check the post id
+        if (!Number.isInteger(postId) || postId <= 0){
+            return res.status(400).json({
+                message: "Invalid post id"
+            })
+        }
+
+        //validate content
+        if (typeof content !== "string" || !content.trim()){
+            return res.status(400).json({
+                message: "Post content cannot be empty"
+            })
+        }
+
+        //finding the post
+        const post = await prisma.post.findUnique({
+            where: {id: postId}
+        })
+
+        //post not found
+        if (!post){
+            return res.status(404).json({
+                message: "post not found"
+            })
+        }
+
+        //cheking the post ownership
+        if (post.userId !== req.user.userId){
+            return res.status(403).json({
+                message: "You cannot edit this post"
+            })
+        }
+
+        //Update the post
+        const updatedPost = await prisma.post.update({
+            where: {id: postId},
+            data: {
+                content: content.trim()
+            },
+
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        title: true,
+                        profileImage: true
+                    }
+                }
+            }
+        })
+
+        res.json({
+            message: "Post updated successfully",
+            post: updatedPost
+        })
+
+    } catch (error){
+        console.error(error)
+        res.status(500).json({
+            message: "Could not update the post"
+        })
+    }
+})
 export default router
