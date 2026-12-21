@@ -156,3 +156,19 @@
         font-size: 25px;
     }
 }
+
+/* body {
+    display: block;
+}
+
+.topbar {
+    width: 100%;
+    box-sizing: border-box;
+    flex: none;
+}
+
+.profile-page {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+} */
