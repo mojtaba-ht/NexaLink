@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover | NexLink</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/discover.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 class="logo">NexLink</h2>
+
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="jobs.html">Jobs</a>
+                <a href="discover.html" class="active">Discover</a>
+                <a href="profile.html">My Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="discover-container">
+
+        <section class="discover-header">
+            <h1>Discover People</h1>
+            <p>Find and connect with other members of NexLink.</p>
+        </section>
+
+        <section class="discover-search">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name or professional title..."
+            >
+        </section>
+
+        <section id="usersContainer" class="users-grid">
+            <p class="loading-message">Loading members...</p>
+        </section>
+
+    </main>
+
+    <script src="../js/discover.js"></script>
+
+</body>
+</html>

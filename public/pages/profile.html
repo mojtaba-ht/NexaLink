@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | NexLink</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <a href="../index.html" class="brand-logo">
+                Nex<span>Link.</span>
+            </a>
+        </div>
+
+        <nav class="topbar-nav">
+            <a href="../index.html">Home</a>
+            <a href="discover.html">Discover</a>
+            <a href="jobs.html">Jobs</a>
+            <a href="profile.html" class="active">Profile</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+    </header>
+
+    <main class="profile-page">
+
+        <section class="profile-page-heading">
+            <p class="eyebrow" id="profileEyebrow">YOUR ACCOUNT</p>
+            <h1 id="pageTitle">My Profile</h1>
+            <p id="pageDescription">
+                Manage your professional information.
+            </p>
+        </section>
+
+        <section class="profile-edit-card">
+
+            <div class="profile-preview">
+                <div class="profile-preview-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <div>
+                    <h2 id="previewName">Loading...</h2>
+                    <p id="previewTitle">NexLink Member</p>
+                </div>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <form id="profileForm">
+
+                <div class="profile-form-heading">
+                    <h2>Personal Information</h2>
+                    <p>Update the information displayed on your profile.</p>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="profileName">Full Name</label>
+                    <input
+                        type="text"
+                        id="profileName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="profileTitle">Professional Title</label>
+                    <input
+                        type="text"
+                        id="profileTitle"
+                        placeholder="Example: Computer Science Student"
+                    >
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="profileImage">Profile Picture</label>
+                    <input
+                        type="file"
+                        id="profileImage"
+                        accept="image/jpeg, image/png, image/webp"
+                    >
+                    <small>
+                        Choose a JPG, PNG, or WEBP image. Maximum size: 5 MB.
+                    </small>
+                </div>
+
+                <button type="submit" class="profile-save-btn">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="../js/profile-page.js"></script>
+
+</body>
+</html>

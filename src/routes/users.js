@@ -1,6 +1,7 @@
 import express from "express"
 import prisma from "../lib/prisma.js"
 import authenticateToken from "../authMiddleware/middleware.js"
+import upload from "../middleware/uploads.js"
 
 const router = express.Router()
 
@@ -122,6 +123,57 @@ router.patch("/me", authenticateToken, async (req,res)=>{
         })
     }
 })
+//------------------------------------------------
+
+
+
+// Upload profile picture
+router.post(
+    "/me/photo",
+    authenticateToken,
+    upload.single("profileImage"),
+    async (req, res) => {
+        try {
+            // Check whether an image was uploaded
+            if (!req.file) {
+                return res.status(400).json({
+                    message: "Please select an image."
+                });
+            }
+
+            // Save the image path in PostgreSQL
+            const imagePath = `/uploads/${req.file.filename}`;
+
+            const user = await prisma.user.update({
+                where: {
+                    id: req.user.userId
+                },
+                data: {
+                    profileImage: imagePath
+                },
+                select: {
+                    id: true,
+                    name: true,
+                    title: true,
+                    profileImage: true
+                }
+            });
+
+            res.json({
+                message: "Profile picture uploaded successfully.",
+                user
+            });
+
+        } catch (error) {
+            console.error("Profile picture upload error:", error);
+
+            res.status(500).json({
+                message: "Could not upload profile picture."
+            });
+        }
+    }
+);
+
 
 //------------------------------------------------
 
