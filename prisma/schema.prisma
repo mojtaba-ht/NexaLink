@@ -21,10 +21,13 @@ model User {
   password     String
   title        String?
   profileImage String?
+  cvFile       String?
+  skills       String[] @default([])
   createdAt    DateTime @default(now())
 
-  posts Post[]
-  jobs  Job[]
+  posts       Post[]
+  jobs        Job[]
+  experiences Experience[]
 }
 
 model Post {
@@ -47,6 +50,21 @@ model Job {
   email        String
   salary       String?
   createdAt    DateTime @default(now())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  position    String
+  company     String
+  location    String?
+  startDate   DateTime
+  endDate     DateTime?
+  current     Boolean  @default(false)
+  description String?
+  createdAt   DateTime @default(now())
 
   userId Int
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade)

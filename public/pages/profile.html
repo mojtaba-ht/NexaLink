@@ -118,6 +118,38 @@
 
         </section>
 
+        <!-- PROFESSIONAL INFORMATION -->
+        <section class="profile-edit-card professional-card">
+
+            <div class="profile-form-heading">
+                <h2>Professional Information</h2>
+                <p>Showcase your CV, skills, and work experience.</p>
+            </div>
+
+            <div class="profile-form-group">
+                <label for="cvFile">Upload Your CV</label>
+
+                <input
+                    type="file"
+                    id="cvFile"
+                    accept=".pdf,application/pdf"
+                >
+
+                <small>PDF files only. Maximum size: 10 MB.</small>
+
+                <p id="cvStatus">No CV uploaded yet.</p>
+
+                <button type="button" id="uploadCVBtn" class="profile-save-btn">
+                    Upload CV
+                </button>
+
+                <button type="button" id="downloadCVBtn" class="profile-save-btn" hidden>
+                    Download My CV
+                </button>
+            </div>
+
+        </section>
+
     </main>
 
     <script src="../js/profile-page.js"></script>

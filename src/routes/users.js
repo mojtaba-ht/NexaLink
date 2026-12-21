@@ -1,7 +1,9 @@
 import express from "express"
 import prisma from "../lib/prisma.js"
 import authenticateToken from "../authMiddleware/middleware.js"
-import upload from "../middleware/uploads.js"
+import upload, { uploadCV } from "../middleware/uploads.js"
+import path from "path"
+import fs from "fs/promises"
 
 const router = express.Router()
 
@@ -17,6 +19,8 @@ router.get("/me", authenticateToken, async (req,res)=>{
                 email: true,
                 title: true,
                 profileImage: true,
+                cvFile: true,
+                skills: true,
                 createdAt: true,
             }
         })
@@ -173,6 +177,90 @@ router.post(
         }
     }
 );
+//------------------------------------------------
+
+
+// Upload cv pdf
+// Upload CV (PDF only)
+router.post(
+    "/me/cv",
+    authenticateToken,
+    uploadCV.single("cv"),
+    async (req, res) => {
+        try {
+            if (!req.file) {
+                return res.status(400).json({
+                    message: "Please select a PDF file."
+                });
+            }
+
+            const cvPath = `/uploads/${req.file.filename}`;
+
+            const user = await prisma.user.update({
+                where: {
+                    id: req.user.userId
+                },
+                data: {
+                    cvFile: cvPath
+                },
+                select: {
+                    id: true,
+                    cvFile: true
+                }
+            });
+
+            res.json({
+                message: "CV uploaded successfully.",
+                user
+            });
+
+        } catch (error) {
+            console.error("CV upload error:", error);
+
+            res.status(500).json({
+                message: "Could not upload CV."
+            });
+        }
+    }
+);
+
+
+// Download my CV (authenticated)
+router.get("/me/cv", authenticateToken, async (req, res) => {
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                id: req.user.userId
+            },
+            select: {
+                cvFile: true
+            }
+        });
+
+        if (!user || !user.cvFile) {
+            return res.status(404).json({
+                message: "No CV has been uploaded."
+            });
+        }
+
+        const filePath = path.join(
+            process.cwd(),
+            "public",
+            user.cvFile.replace(/^\/uploads\//, "uploads/")
+        );
+
+        await fs.access(filePath);
+
+        res.download(filePath, "CV.pdf");
+
+    } catch (error) {
+        console.error("CV download error:", error);
+
+        res.status(404).json({
+            message: "CV file could not be found."
+        });
+    }
+});
 
 
 //------------------------------------------------

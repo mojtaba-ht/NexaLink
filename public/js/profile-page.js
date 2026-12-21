@@ -14,6 +14,13 @@
     const titleInput = document.getElementById("profileTitle");
     const imageInput = document.getElementById("profileImage");
 
+    // CV elements
+    const cvInput = document.getElementById("cvFile");
+    const uploadCVBtn = document.getElementById("uploadCVBtn");
+    const downloadCVBtn = document.getElementById("downloadCVBtn");
+    const cvStatus = document.getElementById("cvStatus");
+    const professionalCard = document.querySelector(".professional-card");  
+
     const previewName = document.getElementById("previewName");
     const previewTitle = document.getElementById("previewTitle");
     const previewAvatar = document.getElementById("profileAvatar");
@@ -94,6 +101,17 @@
 
             displayProfile(user);
 
+            // Check whether the user already has an uploaded CV
+if (isOwnProfile) {
+    if (user.cvFile) {
+        cvStatus.textContent = "You have uploaded a CV.";
+        downloadCVBtn.hidden = false;
+    } else {
+        cvStatus.textContent = "No CV uploaded yet.";
+        downloadCVBtn.hidden = true;
+    }
+}
+
             // Configure own profile
             if (isOwnProfile) {
                 pageTitle.textContent = "My Profile";
@@ -115,6 +133,8 @@
                 imageInput.disabled = true;
 
                 profileForm.querySelector(".profile-form-heading").style.display = "none";
+                // Hide professional information on other users' profiles
+                professionalCard.style.display = "none";
                 imageInput.closest(".profile-form-group").style.display = "none";
 
                 profileForm.querySelector(".profile-save-btn").style.display = "none";
@@ -159,6 +179,108 @@
             nameInput.value.trim() || "U"
         );
     });
+
+    // =====================================
+// CV UPLOAD AND DOWNLOAD
+// =====================================
+
+// Upload CV
+uploadCVBtn.addEventListener("click", async () => {
+
+    const file = cvInput.files[0];
+
+    if (!file) {
+        alert("Please select your CV first.");
+        return;
+    }
+
+    // Check PDF format
+    if (
+        file.type !== "application/pdf" ||
+        !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+        alert("Only PDF files are allowed.");
+        cvInput.value = "";
+        return;
+    }
+
+    // Check file size (10 MB)
+    if (file.size > 10 * 1024 * 1024) {
+        alert("Your CV must not exceed 10 MB.");
+        cvInput.value = "";
+        return;
+    }
+
+    try {
+        const formData = new FormData();
+        formData.append("cv", file);
+
+        uploadCVBtn.disabled = true;
+        uploadCVBtn.textContent = "Uploading...";
+
+        const response = await fetch("/api/users/me/cv", {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${profileToken}`
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "CV upload failed.");
+        }
+
+        cvStatus.textContent = "Your CV has been uploaded successfully.";
+        downloadCVBtn.hidden = false;
+        cvInput.value = "";
+
+        alert("CV uploaded successfully!");
+
+    } catch (error) {
+        console.error("CV upload error:", error);
+        alert(error.message || "Could not upload CV.");
+    } finally {
+        uploadCVBtn.disabled = false;
+        uploadCVBtn.textContent = "Upload CV";
+    }
+});
+
+
+// Download CV
+downloadCVBtn.addEventListener("click", async () => {
+
+    try {
+        const response = await fetch("/api/users/me/cv", {
+            headers: {
+                "Authorization": `Bearer ${profileToken}`
+            }
+        });
+
+        if (!response.ok) {
+            const data = await response.json();
+            throw new Error(data.message || "Could not download CV.");
+        }
+
+        const blob = await response.blob();
+        const downloadUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = downloadUrl;
+        link.download = "CV.pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(downloadUrl);
+
+    } catch (error) {
+        console.error("CV download error:", error);
+        alert(error.message || "Could not download CV.");
+    }
+});
 
     // Update preview while typing
     nameInput.addEventListener("input", () => {

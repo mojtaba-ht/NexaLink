@@ -33,12 +33,32 @@ const fileFilter = (req, file, cb) => {
     }
 };
 
-// Configure upload limits
+// Configure upload limits for profile pictures
 const upload = multer({
     storage,
     fileFilter,
     limits: {
         fileSize: 5 * 1024 * 1024
+    }
+});
+
+// Allow only PDF files for CV uploads
+const cvFileFilter = (req, file, cb) => {
+    const extension = path.extname(file.originalname).toLowerCase();
+
+    if (file.mimetype === "application/pdf" && extension === ".pdf") {
+        cb(null, true);
+    } else {
+        cb(new Error("Only PDF files are allowed for CV uploads."));
+    }
+};
+
+// Configure CV upload (maximum 10 MB)
+export const uploadCV = multer({
+    storage,
+    fileFilter: cvFileFilter,
+    limits: {
+        fileSize: 10 * 1024 * 1024
     }
 });
 
