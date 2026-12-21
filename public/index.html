@@ -1,11 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>NexLink | Professional Network</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <h1>This is the Html Page</h1>
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+
+        <div class="topbar-left">
+            <a href="index.html" class="brand-logo">
+                Nex<span>Link.</span>
+            </a>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    placeholder="Search NexLink..."
+                >
+            </div>
+        </div>
+
+        <nav class="top-navigation">
+
+            <a href="index.html" class="nav-item active">
+                Home
+            </a>
+
+            <a href="pages/discover.html" class="nav-item">
+                Discover
+            </a>
+
+            <a href="pages/jobs.html" class="nav-item">
+                Jobs
+            </a>
+
+            <a href="pages/profile.html" class="nav-item">
+                Profile
+            </a>
+
+            <button id="logoutBtn" class="logout-button">
+                Log out
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-container">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar">
+
+            <div class="profile-card">
+
+                <div class="profile-cover"></div>
+
+                <div class="profile-avatar" id="sidebarAvatar">
+                    U
+                </div>
+
+                <div class="profile-summary">
+
+                    <h3 id="sidebarName">Your Name</h3>
+
+                    <p id="sidebarTitle">
+                        Your professional title
+                    </p>
+
+                    <a href="pages/profile.html">
+                        View profile
+                    </a>
+
+                </div>
+
+                <div class="profile-stats">
+
+                    <div>
+                        <span>Connections</span>
+                        <strong>0</strong>
+                    </div>
+
+                    <div>
+                        <span>Profile views</span>
+                        <strong>0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-card">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">News Feed</a>
+
+                <a href="pages/discover.html">Discover People</a>
+
+                <a href="pages/jobs.html">Job Opportunities</a>
+
+                <a href="pages/profile.html">My Profile</a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CENTRAL NEWS FEED -->
+        <section class="main-feed">
+
+            <div class="feed-heading">
+                <h1>News Feed</h1>
+                <p>Stay connected with your professional community.</p>
+            </div>
+
+
+            <!-- CREATE POST -->
+            <div class="create-post-card">
+
+                <div class="create-post-header">
+
+                    <div class="small-avatar">
+                        U
+                    </div>
+
+                    <textarea
+                        id="postContent"
+                        placeholder="Share something with your network..."
+                    ></textarea>
+
+                </div>
+
+                <div class="create-post-footer">
+
+                    <span>Share your thoughts and ideas</span>
+
+                    <button id="createPostBtn">
+                        Publish Post
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- POSTS -->
+            <div id="postsContainer">
+
+                <!-- Posts will be loaded here using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-sidebar">
+
+            <div class="sidebar-card">
+
+                <h3>About NexLink</h3>
+
+                <p>
+                    A professional community where people
+                    connect, share knowledge, and discover
+                    opportunities.
+                </p>
+
+            </div>
+
+
+            <div class="sidebar-card">
+
+                <h3>Explore Opportunities</h3>
+
+                <p>
+                    Find your next professional opportunity.
+                </p>
+
+                <a href="pages/jobs.html" class="sidebar-link">
+                    Explore jobs →
+                </a>
+
+            </div>
+
+
+            <div class="sidebar-card">
+
+                <h3>Discover Professionals</h3>
+
+                <p>
+                    Expand your professional network
+                    and meet new people.
+                </p>
+
+                <a href="pages/discover.html" class="sidebar-link">
+                    Discover people →
+                </a>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <script src="js/feed.js"></script>
+    <script src="js/profile.js"></script>
+
 </body>
+
 </html>

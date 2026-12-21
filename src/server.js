@@ -8,6 +8,8 @@ import jobRoutes from "./routes/jobs.js"
 const app = express()
 
 app.use(express.json())
+app.use(express.static("public"))
+
 app.use("/api/users", userRoutes)
 app.use("/api/auth", authRoutes)
 app.use("/api/posts", postRoutes)
@@ -20,7 +22,9 @@ app.listen(4000,()=>{
 
 //---------------1st API endpoint-----------------
 app.get("/",(req,res)=>{
-    res.send("Welcome to NexLink API")
+    res.sendFile("index.html", {
+        root: "public"
+    })
 })
 
 //------------Test Database Connection------------

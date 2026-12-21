@@ -123,6 +123,55 @@ router.patch("/me", authenticateToken, async (req,res)=>{
     }
 })
 
+//------------------------------------------------
+
+
+// Search for users
+router.get("/", async (req, res) => {
+    try {
+        const search = req.query.search?.trim() || "";
+
+        const users = await prisma.user.findMany({
+            where: search
+                ? {
+                    OR: [
+                        {
+                            name: {
+                                contains: search,
+                                mode: "insensitive"
+                            }
+                        },
+                        {
+                            title: {
+                                contains: search,
+                                mode: "insensitive"
+                            }
+                        }
+                    ]
+                }
+                : {},
+            select: {
+                id: true,
+                name: true,
+                title: true,
+                profileImage: true
+            },
+            orderBy: {
+                name: "asc"
+            }
+        });
+
+        res.json(users);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Could not retrieve users."
+        });
+    }
+});
+//----------------------------------------------------
+
 
 
 // view another users profile

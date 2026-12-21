@@ -83,9 +83,14 @@ router.post("/login", async(req,res)=>{
     }
 
     // finding the user in the database
-    const user = await prisma.user.findUnique({
-        where: {email: email}
-    })
+    const user = await prisma.user.findFirst({
+        where: {
+            email: {
+                equals: email.trim(),
+                mode: "insensitive"
+            }
+        }
+    });
 
     //check if the user exists
     if(!user){
