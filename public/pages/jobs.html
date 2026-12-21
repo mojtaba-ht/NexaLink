@@ -58,7 +58,37 @@
 
             <div class="jobs-list-section">
                 <h2>Available Jobs</h2>
-
+            
+                <!-- SEARCH AND FILTERS -->
+                <div class="jobs-filters">
+            
+                    <input
+                        type="text"
+                        id="jobSearch"
+                        placeholder="Search by job title or company..."
+                    >
+            
+                    <input
+                        type="text"
+                        id="locationFilter"
+                        placeholder="Filter by location..."
+                    >
+            
+                    <select id="jobTypeFilter">
+                        <option value="">All job types</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+            
+                    <button type="button" id="clearFilters">
+                        Clear Filters
+                    </button>
+            
+                </div>
+            
                 <div id="jobsContainer">
                     <p>Loading jobs...</p>
                 </div>

@@ -6,6 +6,13 @@
     const jobMessage = document.getElementById("jobMessage");
     const token = localStorage.getItem("token");
 
+    const jobSearch = document.getElementById("jobSearch");
+    const locationFilter = document.getElementById("locationFilter");
+    const jobTypeFilter = document.getElementById("jobTypeFilter");
+    const clearFilters = document.getElementById("clearFilters");
+
+    let filterTimeout;
+
     let currentUserId = null;
 
     function escapeHTML(value) {
@@ -56,12 +63,31 @@ async function loadCurrentUser() {
 
             jobsContainer.innerHTML = "";
 
-            if (data.jobs.length === 0) {
-                jobsContainer.innerHTML = "<p>No job offers available yet.</p>";
-                return;
-            }
+            const searchTerm = jobSearch.value.trim().toLowerCase();
+const locationTerm = locationFilter.value.trim().toLowerCase();
+const selectedType = jobTypeFilter.value;
 
-            data.jobs.forEach(job => {
+const filteredJobs = data.jobs.filter(job => {
+
+    const matchesSearch =
+        job.title.toLowerCase().includes(searchTerm) ||
+        job.company.toLowerCase().includes(searchTerm);
+
+    const matchesLocation =
+        job.location.toLowerCase().includes(locationTerm);
+
+    const matchesType =
+        selectedType === "" || job.jobType === selectedType;
+
+    return matchesSearch && matchesLocation && matchesType;
+});
+
+if (filteredJobs.length === 0) {
+    jobsContainer.innerHTML = "<p>No matching jobs found.</p>";
+    return;
+}
+
+filteredJobs.forEach(job => {
 
                 const jobCard = document.createElement("div");
 
@@ -297,6 +323,40 @@ editButton.addEventListener("click", () => {
 
     await loadCurrentUser();
     await loadJobs();
+
+    // =====================================
+// JOB SEARCH AND FILTER EVENTS
+// =====================================
+
+function applyFilters() {
+    loadJobs();
+}
+
+// Search by title or company
+jobSearch.addEventListener("input", () => {
+    clearTimeout(filterTimeout);
+
+    filterTimeout = setTimeout(applyFilters, 300);
+});
+
+// Filter by location
+locationFilter.addEventListener("input", () => {
+    clearTimeout(filterTimeout);
+
+    filterTimeout = setTimeout(applyFilters, 300);
+});
+
+// Filter by job type
+jobTypeFilter.addEventListener("change", applyFilters);
+
+// Clear all filters
+clearFilters.addEventListener("click", () => {
+    jobSearch.value = "";
+    locationFilter.value = "";
+    jobTypeFilter.value = "";
+
+    applyFilters();
+});
 
 
     // Publish a new job offer

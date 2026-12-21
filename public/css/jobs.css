@@ -279,3 +279,52 @@
     padding-top: 12px;
     border-top: 1px solid #e2e8f0;
 }
+
+
+/* Job search and filters */
+
+.jobs-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #eaecf0;
+    border-radius: 10px;
+}
+
+.jobs-filters input,
+.jobs-filters select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    color: #344054;
+}
+
+.jobs-filters input:focus,
+.jobs-filters select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#clearFilters {
+    padding: 11px 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#clearFilters:hover {
+    background: #f1f5f9;
+}
