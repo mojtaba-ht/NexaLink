@@ -1,7 +1,6 @@
-import express, { application } from "express";
+import express from "express"
 import prisma from "../lib/prisma.js";
 import authenticateToken from "../authMiddleware/middleware.js";
-import { compare } from "bcryptjs";
 
 const router = express.Router()
 
@@ -15,7 +14,8 @@ router.post("/", authenticateToken, async (req,res)=>{
             requirements,
             location,
             jobType,
-            email
+            email,
+            salary
         } = req.body
     
         //check the required inputs
@@ -43,19 +43,31 @@ router.post("/", authenticateToken, async (req,res)=>{
         ]
     
         if (!requiredFields.every(field => typeof field === "string")){
-            return resizeBy.status(400).json({
+            return res.status(400).json({
                 message: "All required fields must be text"
             })
         }
     
+        //requirements input check
         if (
             requirements !== undefined &&
             requirements !== null &&
             typeof requirements !== "string"
         ){
-            return resizeBy.status(400).json({
+            return res.status(400).json({
                 message: "Requirements must be text or null"
             })
+        }
+
+        //Salary input check
+        if (
+            salary !== undefined &&
+            salary !== null &&
+            typeof salary !== "string"
+        ) {
+            return res.status(400).json({
+                message: "Salary must be text or null"
+            });
         }
     
     
@@ -72,7 +84,8 @@ router.post("/", authenticateToken, async (req,res)=>{
                 title: title.trim(),
                 company: company.trim(),
                 description: description.trim(),
-                requirements: requirements.trim() || null,
+                requirements: requirements?.trim() || null,
+                salary: salary?.trim() || null,
                 location: location.trim(),
                 jobType: jobType.trim(),
                 email: email.trim(),
@@ -136,7 +149,7 @@ router.get("/", async (req,res)=>{
         //outputing jobs and the num of them
         res.json({
             message: "Jobs retrieved successfully",
-            totalJobs: jobs.lenght,
+            totalJobs: jobs.length,
             jobs
         })
 
@@ -218,7 +231,8 @@ router.patch("/:id", authenticateToken, async (req,res)=>{
             requirements,
             location,
             jobType,
-            email
+            email,
+            salary
         } = req.body
 
         //Check to make sure at least one of the fields is provided
@@ -229,7 +243,8 @@ router.patch("/:id", authenticateToken, async (req,res)=>{
             requirements === undefined &&
             location === undefined &&
             jobType === undefined &&
-            email === undefined
+            email === undefined &&
+            salary === undefined
         ){
             return res.status(400).json({
                 message: "At least one update must be provided"
@@ -262,7 +277,8 @@ router.patch("/:id", authenticateToken, async (req,res)=>{
             (location !== undefined && (typeof location !== "string" || !location.trim())) ||
             (jobType !== undefined && (typeof jobType !== "string" || !jobType.trim())) ||
             (requirements !== undefined && requirements !== null && typeof requirements !== "string" ) ||
-            (email !== undefined && (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))
+            (email !== undefined && (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) ||
+            (salary !== undefined && salary !== null && typeof salary !== "string")
         ){
             return res.status(400).json({
                 message: "One or more fields contain invalid inputs"
@@ -281,7 +297,10 @@ router.patch("/:id", authenticateToken, async (req,res)=>{
                 }),
                 ...(location !== undefined && {location: location.trim()}),
                 ...(jobType !== undefined && {jobType: jobType.trim()}),
-                ...(email !== undefined && {email: email.trim()})
+                ...(email !== undefined && {email: email.trim()}),
+                ...(salary !== undefined && {
+                    salary: salary === null ? null : salary.trim() || null
+                })
                 // ... means you can also update one at a time
             }
         })

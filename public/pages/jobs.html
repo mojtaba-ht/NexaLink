@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs | NexLink</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/jobs.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2 class="logo">NexLink</h2>
+
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="jobs.html" class="active">Jobs</a>
+                <a href="discover.html">Discover</a>
+                <a href="profile.html">My Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="jobs-container">
+
+        <section class="jobs-header">
+            <h1>Find Your Next Opportunity</h1>
+            <p>Discover job opportunities shared by NexLink members.</p>
+        </section>
+
+        <section class="jobs-layout">
+
+            <div class="jobs-list-section">
+                <h2>Available Jobs</h2>
+
+                <div id="jobsContainer">
+                    <p>Loading jobs...</p>
+                </div>
+            </div>
+
+            <aside class="create-job-section">
+                <h2>Post a Job</h2>
+
+                <form id="jobForm">
+
+                    <input type="text" id="jobTitle"
+                        placeholder="Job title" required>
+
+                    <input type="text" id="company"
+                        placeholder="Company name" required>
+
+                    <textarea id="description"
+                        placeholder="Job description" required></textarea>
+
+                    <textarea id="requirements"
+                        placeholder="Requirements (optional)"></textarea>
+
+                    <input type="text" id="location"
+                        placeholder="Location" required>
+
+                    <select id="jobType" required>
+                        <option value="">Select job type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+
+                    <input
+                        type="text"
+                        id="salary"
+                        placeholder="Salary (e.g. 300$ per month) - optional"
+                    >
+
+                    <input type="email" id="email"
+                        placeholder="Application email" required>
+
+                    <button type="submit">Publish Job</button>
+
+                    <p id="jobMessage"></p>
+
+                </form>
+            </aside>
+
+        </section>
+
+    </main>
+
+    <script src="../js/jobs.js"></script>
+
+</body>
+</html>

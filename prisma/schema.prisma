@@ -45,6 +45,7 @@ model Job {
   location     String
   jobType      String
   email        String
+  salary       String?
   createdAt    DateTime @default(now())
 
   userId Int
