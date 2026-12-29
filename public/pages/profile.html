@@ -11,42 +11,42 @@
 </head>
 <body>
 
-        
-        <header class="topbar">
+    <!-- NAVIGATION -->
+    <header class="topbar">
 
-            <div class="topbar-left">
-                <a href="../index.html" class="brand-logo">
-                    Nex<span>Link.</span>
-                </a>
-            </div>
-        
-            <nav class="top-navigation">
-        
-                <a href="../index.html" class="nav-item">
-                    Home
-                </a>
-        
-                <a href="discover.html" class="nav-item">
-                    Discover
-                </a>
-        
-                <a href="jobs.html" class="nav-item">
-                    Jobs
-                </a>
-        
-                <a href="profile.html" class="nav-item active">
-                    Profile
-                </a>
-        
-                <button id="logoutBtn" class="logout-button">
-                    Log out
-                </button>
-        
-            </nav>
-        
-        </header>
+        <div class="topbar-left">
+            <a href="../index.html" class="brand-logo">
+                Nex<span>Link.</span>
+            </a>
+        </div>
 
+        <nav class="top-navigation">
 
+            <a href="../index.html" class="nav-item">
+                Home
+            </a>
+
+            <a href="discover.html" class="nav-item">
+                Discover
+            </a>
+
+            <a href="jobs.html" class="nav-item">
+                Jobs
+            </a>
+
+            <a href="profile.html" class="nav-item active">
+                Profile
+            </a>
+
+            <button id="logoutBtn" class="logout-button">
+                Log out
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- PROFILE PAGE -->
     <main class="profile-page">
 
         <section class="profile-page-heading">
@@ -57,9 +57,11 @@
             </p>
         </section>
 
+        <!-- PERSONAL INFORMATION -->
         <section class="profile-edit-card">
 
             <div class="profile-preview">
+
                 <div class="profile-preview-avatar" id="profileAvatar">
                     U
                 </div>
@@ -68,6 +70,7 @@
                     <h2 id="previewName">Loading...</h2>
                     <p id="previewTitle">NexLink Member</p>
                 </div>
+
             </div>
 
             <div class="profile-divider"></div>
@@ -126,7 +129,9 @@
                 <p>Showcase your CV, skills, and work experience.</p>
             </div>
 
+            <!-- CV UPLOAD -->
             <div class="profile-form-group">
+
                 <label for="cvFile">Upload Your CV</label>
 
                 <input
@@ -135,21 +140,163 @@
                     accept=".pdf,application/pdf"
                 >
 
-                <small>PDF files only. Maximum size: 10 MB.</small>
+                <small>
+                    PDF files only. Maximum size: 10 MB.
+                </small>
 
                 <p id="cvStatus">No CV uploaded yet.</p>
 
-                <button type="button" id="uploadCVBtn" class="profile-save-btn">
+                <button
+                    type="button"
+                    id="uploadCVBtn"
+                    class="profile-save-btn"
+                >
                     Upload CV
                 </button>
 
-                <button type="button" id="downloadCVBtn" class="profile-save-btn" hidden>
+                <button
+                    type="button"
+                    id="downloadCVBtn"
+                    class="profile-save-btn"
+                    hidden
+                >
                     Download My CV
                 </button>
+
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <!-- SKILLS -->
+            <div class="profile-form-group">
+
+                <label for="skillsInput">Your Skills</label>
+
+                <div class="skills-input-row">
+
+                    <input
+                        type="text"
+                        id="skillsInput"
+                        placeholder="Example: JavaScript, Python, UI Design"
+                    >
+
+                    <button
+                        type="button"
+                        id="addSkillBtn"
+                        class="profile-save-btn"
+                    >
+                        Add Skill
+                    </button>
+
+                </div>
+
+                <small>
+                    Add your professional and technical skills one at a time.
+                </small>
+
+                <div id="skillsList" class="skills-list"></div>
+
             </div>
 
         </section>
 
+                <!-- WORK EXPERIENCE -->
+                <section class="profile-edit-card experience-card">
+
+                    <div class="profile-form-heading">
+                        <h2>Work Experience</h2>
+                        <p>Add your previous and current work experience.</p>
+                    </div>
+        
+                    <form id="experienceForm">
+        
+                        <div class="profile-form-group">
+                            <label for="experiencePosition">Job Position</label>
+                            <input
+                                type="text"
+                                id="experiencePosition"
+                                placeholder="Example: Software Developer"
+                                required
+                            >
+                        </div>
+        
+                        <div class="profile-form-group">
+                            <label for="experienceCompany">Company</label>
+                            <input
+                                type="text"
+                                id="experienceCompany"
+                                placeholder="Company name"
+                                required
+                            >
+                        </div>
+        
+                        <div class="profile-form-group">
+                            <label for="experienceLocation">Location</label>
+                            <input
+                                type="text"
+                                id="experienceLocation"
+                                placeholder="Example: Kabul, Afghanistan"
+                            >
+                        </div>
+        
+                        <div class="profile-form-group">
+                            <label for="experienceStartDate">Start Date</label>
+                            <input
+                                type="date"
+                                id="experienceStartDate"
+                                required
+                            >
+                        </div>
+        
+                        <div class="profile-form-group">
+                            <label for="experienceEndDate">End Date</label>
+                            <input
+                                type="date"
+                                id="experienceEndDate"
+                            >
+                        </div>
+        
+                        <div class="profile-form-group experience-current-group">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="experienceCurrent"
+                                >
+                                I currently work here
+                            </label>
+                        </div>
+        
+                        <div class="profile-form-group">
+                            <label for="experienceDescription">Description</label>
+                            <textarea
+                                id="experienceDescription"
+                                rows="4"
+                                placeholder="Describe your responsibilities and achievements..."
+                            ></textarea>
+                        </div>
+        
+                        <button
+                            type="submit"
+                            class="profile-save-btn"
+                        >
+                            Add Experience
+                        </button>
+        
+                        <p id="experienceMessage"></p>
+        
+                    </form>
+        
+                    <div class="profile-divider"></div>
+        
+                    <div class="profile-form-heading">
+                        <h2>Your Experience</h2>
+                    </div>
+        
+                    <div id="experienceList" class="experience-list">
+                        <p>Loading experience...</p>
+                    </div>
+        
+                </section>
     </main>
 
     <script src="../js/profile-page.js"></script>

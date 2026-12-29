@@ -46,7 +46,7 @@ router.get("/me", authenticateToken, async (req,res)=>{
 
 router.patch("/me", authenticateToken, async (req,res)=>{
     try{
-        const {name, title, profileImage} = req.body
+        const {name, title, profileImage, skills} = req.body
         const data = {}
 
         //cheking and storing the name input
@@ -91,6 +91,29 @@ router.patch("/me", authenticateToken, async (req,res)=>{
                 }
             }
             data.profileImage = profileImage
+
+            // Checking and storing skills
+
+        }
+
+        if (skills !== undefined) {
+            if (
+                !Array.isArray(skills) ||
+                skills.length > 30 ||
+                skills.some(skill =>
+                    typeof skill !== "string" ||
+                    !skill.trim() ||
+                    skill.trim().length > 50
+                )
+            ) {
+                return res.status(400).json({
+                    message: "Skills must be an array of up to 30 valid skill names."
+                })
+            }
+        
+            data.skills = [...new Set(
+                skills.map(skill => skill.trim())
+            )]
         }
 
         // check all of the inputs are empty
@@ -109,6 +132,7 @@ router.patch("/me", authenticateToken, async (req,res)=>{
                 email: true,
                 title: true,
                 profileImage: true,
+                skills: true,
                 createdAt: true
             }
         })
@@ -263,6 +287,251 @@ router.get("/me/cv", authenticateToken, async (req, res) => {
 });
 
 
+// =====================================
+// WORK EXPERIENCE ROUTES
+// =====================================
+
+// Get my work experiences
+router.get("/me/experiences", authenticateToken, async (req, res) => {
+    try {
+        const experiences = await prisma.experience.findMany({
+            where: {
+                userId: req.user.userId
+            },
+            orderBy: {
+                startDate: "desc"
+            }
+        });
+
+        res.json({
+            message: "Experiences retrieved successfully.",
+            experiences
+        });
+
+    } catch (error) {
+        console.error("Get experiences error:", error);
+
+        res.status(500).json({
+            message: "Could not retrieve experiences."
+        });
+    }
+});
+
+
+// Add a work experience
+router.post("/me/experiences", authenticateToken, async (req, res) => {
+    try {
+        const {
+            position,
+            company,
+            location,
+            startDate,
+            endDate,
+            current,
+            description
+        } = req.body;
+
+        if (
+            typeof position !== "string" ||
+            !position.trim() ||
+            typeof company !== "string" ||
+            !company.trim() ||
+            !startDate
+        ) {
+            return res.status(400).json({
+                message: "Position, company, and start date are required."
+            });
+        }
+
+        const parsedStartDate = new Date(startDate);
+        const parsedEndDate = endDate ? new Date(endDate) : null;
+
+        if (Number.isNaN(parsedStartDate.getTime())) {
+            return res.status(400).json({
+                message: "Please provide a valid start date."
+            });
+        }
+
+        if (parsedEndDate && Number.isNaN(parsedEndDate.getTime())) {
+            return res.status(400).json({
+                message: "Please provide a valid end date."
+            });
+        }
+
+        if (parsedEndDate && parsedEndDate < parsedStartDate) {
+            return res.status(400).json({
+                message: "End date cannot be earlier than start date."
+            });
+        }
+
+        const experience = await prisma.experience.create({
+            data: {
+                position: position.trim(),
+                company: company.trim(),
+                location: location?.trim() || null,
+                startDate: parsedStartDate,
+                endDate: current ? null : parsedEndDate,
+                current: Boolean(current),
+                description: description?.trim() || null,
+                userId: req.user.userId
+            }
+        });
+
+        res.status(201).json({
+            message: "Experience added successfully.",
+            experience
+        });
+
+    } catch (error) {
+        console.error("Add experience error:", error);
+
+        res.status(500).json({
+            message: "Could not add experience."
+        });
+    }
+});
+
+
+// =====================================
+// UPDATE WORK EXPERIENCE
+// =====================================
+
+router.patch("/me/experiences/:id", authenticateToken, async (req, res) => {
+    try {
+        const experienceId = Number(req.params.id);
+
+        if (!Number.isInteger(experienceId) || experienceId <= 0) {
+            return res.status(400).json({
+                message: "Invalid experience ID."
+            });
+        }
+
+        const {
+            position,
+            company,
+            location,
+            startDate,
+            endDate,
+            current,
+            description
+        } = req.body;
+
+        if (
+            typeof position !== "string" ||
+            !position.trim() ||
+            typeof company !== "string" ||
+            !company.trim() ||
+            !startDate
+        ) {
+            return res.status(400).json({
+                message: "Position, company, and start date are required."
+            });
+        }
+
+        const parsedStartDate = new Date(startDate);
+        const parsedEndDate = endDate ? new Date(endDate) : null;
+
+        if (
+            Number.isNaN(parsedStartDate.getTime()) ||
+            (parsedEndDate && Number.isNaN(parsedEndDate.getTime()))
+        ) {
+            return res.status(400).json({
+                message: "Please provide valid dates."
+            });
+        }
+
+        if (parsedEndDate && parsedEndDate < parsedStartDate) {
+            return res.status(400).json({
+                message: "End date cannot be earlier than start date."
+            });
+        }
+
+        const existingExperience = await prisma.experience.findFirst({
+            where: {
+                id: experienceId,
+                userId: req.user.userId
+            }
+        });
+
+        if (!existingExperience) {
+            return res.status(404).json({
+                message: "Experience not found."
+            });
+        }
+
+        const updatedExperience = await prisma.experience.update({
+            where: {
+                id: experienceId
+            },
+            data: {
+                position: position.trim(),
+                company: company.trim(),
+                location: location?.trim() || null,
+                startDate: parsedStartDate,
+                endDate: current ? null : parsedEndDate,
+                current: Boolean(current),
+                description: description?.trim() || null
+            }
+        });
+
+        res.json({
+            message: "Experience updated successfully.",
+            experience: updatedExperience
+        });
+
+    } catch (error) {
+        console.error("Update experience error:", error);
+
+        res.status(500).json({
+            message: "Could not update experience."
+        });
+    }
+});
+
+
+// Delete a work experience
+router.delete("/me/experiences/:id", authenticateToken, async (req, res) => {
+    try {
+        const experienceId = Number(req.params.id);
+
+        if (!Number.isInteger(experienceId) || experienceId <= 0) {
+            return res.status(400).json({
+                message: "Invalid experience ID."
+            });
+        }
+
+        const experience = await prisma.experience.findFirst({
+            where: {
+                id: experienceId,
+                userId: req.user.userId
+            }
+        });
+
+        if (!experience) {
+            return res.status(404).json({
+                message: "Experience not found."
+            });
+        }
+
+        await prisma.experience.delete({
+            where: {
+                id: experienceId
+            }
+        });
+
+        res.json({
+            message: "Experience deleted successfully."
+        });
+
+    } catch (error) {
+        console.error("Delete experience error:", error);
+
+        res.status(500).json({
+            message: "Could not delete experience."
+        });
+    }
+});
+
 //------------------------------------------------
 
 
@@ -334,6 +603,12 @@ router.get("/:id", async (req,res)=>{
                 name: true,
                 title: true,
                 profileImage: true,
+                skills: true,
+                experiences: {
+                    orderBy: {
+                        startDate: "desc"
+                    }
+                },
                 createdAt: true
             }
         })

@@ -157,7 +157,7 @@
     }
 }
 
-/* body {
+body {
     display: block;
 }
 
@@ -171,4 +171,164 @@
     display: block;
     width: 100%;
     box-sizing: border-box;
-} */
+}
+
+/* =====================================
+   SKILLS SECTION
+===================================== */
+
+.skills-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skills-input-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.skills-input-row button {
+    white-space: nowrap;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #eaf1fb;
+    color: #245b9e;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.remove-skill-btn {
+    border: none;
+    background: transparent;
+    color: #245b9e;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+.remove-skill-btn:hover {
+    color: #d62828;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .skills-input-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skills-input-row button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   WORK EXPERIENCE SECTION
+===================================== */
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.experience-item {
+    background: #f8fafd;
+    border: 1px solid #e5ebf3;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.experience-item h3 {
+    color: #172b4d;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.experience-company {
+    color: #245b9e;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.experience-location,
+.experience-dates {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.experience-description {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 12px;
+    white-space: pre-wrap;
+}
+
+.delete-experience-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #fff0f0;
+    color: #d62828;
+    border: 1px solid #ffd5d5;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-experience-btn:hover {
+    background: #d62828;
+    color: white;
+}
+
+.experience-current-group label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.experience-current-group input {
+    width: auto;
+}
+
+/* Edit Experience Button */
+.edit-experience-btn {
+    margin-top: 15px;
+    margin-right: 8px;
+    padding: 8px 15px;
+    background: #eaf2ff;
+    color: #245b9e;
+    border: 1px solid #c9dcf7;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-experience-btn:hover {
+    background: #245b9e;
+    color: white;
+}
